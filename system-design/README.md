@@ -9,6 +9,8 @@ Conceptos y patrones de diseño de sistemas a gran escala — la parte de "arqui
 | 1 | Escalar de 0 a millones de usuarios | [`01-scale-from-zero-to-millions.md`](01-scale-from-zero-to-millions.md) | ✅ |
 | 2 | Bases de datos: SQL vs NoSQL, ACID vs CAP theorem | [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md) | ✅ |
 | 3 | Estilos de API: REST vs GraphQL vs gRPC | [`03-api-styles.md`](03-api-styles.md) | ✅ |
+| 3b | Búsqueda: Elasticsearch, Query DSL y relevancia (BM25, NDCG, CTR, híbrida) | [`busqueda-elasticsearch.md`](busqueda-elasticsearch.md) | ✅ |
+| 3c | SQL: índices y tuning con EXPLAIN ANALYZE | [`sql-tuning.md`](sql-tuning.md) | ✅ |
 | 4 | Back-of-the-envelope estimation | — | ⏳ |
 | 5 | Diseño de un rate limiter | — | ⏳ |
 | 6 | Diseño de un sistema de notificaciones | — | ⏳ |
@@ -23,8 +25,16 @@ Diseños completos de soluciones reales, con requisitos, diagramas, decisiones y
 | Caso | Archivo | Qué integra |
 |---|---|---|
 | Pasarela de pagos con disparadores programados (Quartz) y eventos (Kafka) | [`caso-pasarela-pagos.md`](caso-pasarela-pagos.md) | Outbox, Polling Publisher, CQRS, Circuit Breaker, idempotencia, [`messaging-streaming/`](../messaging-streaming), [`microservices-patterns/`](../microservices-patterns) |
+| Buscador de un marketplace de subastas: BD → outbox → cola → indexador → Elasticsearch, caché y señales de ranking en lote | [`caso-buscador-subastas.md`](caso-buscador-subastas.md) | Consistencia eventual acotada, indexador idempotente, alias y reconstrucción, lag como métrica, [`busqueda-elasticsearch.md`](busqueda-elasticsearch.md) |
 | Transferencias asíncronas con eventos en banca (los 2 servicios de producción: interbancaria y exterior), con **revisión crítica** y rediseño actual | [`caso-transferencias-asincronas.md`](caso-transferencias-asincronas.md) | Consumidores Spring Cloud Stream, reintento con espera, tareas programadas, idempotencia, DLQ, offset y ack; **§10: el diseño en Azure (Service Bus + Event Hubs + Durable Functions), AWS y GCP** |
 | La misma pasarela **hoy**, con servicios gestionados de AWS, Azure y GCP (qué reemplaza a Quartz) | [`caso-pasarela-pagos-cloud.md`](caso-pasarela-pagos-cloud.md) | Tabla de equivalencias entre nubes, scheduler por pago vs polling, workflows, límites verificados, ruta de migración |
+| Cambio de número por pasos: BFF + microservicio, sesión y límites de intentos en Redis, lanzamiento con *feature toggles* (anonimizado) | [`caso-cambio-de-numero-por-pasos.md`](caso-cambio-de-numero-por-pasos.md) | Máquina de estados en Redis, Lua atómico, reserva→confirmación, toggles, BFF vs micro, [`03-api-styles.md`](03-api-styles.md) |
+
+## Práctica
+
+| Qué | Archivo |
+|---|---|
+| Laboratorios con carga simulada, observabilidad y SLOs (Lab 1: cambio de número) | [`laboratorio-sistemas-medibles.md`](laboratorio-sistemas-medibles.md) |
 
 ## Series
 

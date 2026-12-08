@@ -8,18 +8,22 @@ Carpeta viva: acá se va sumando un subdirectorio por cada proceso de entrevista
 
 [`kaizen/`](kaizen) es lo primero que hay que leer antes de cualquier entrevista: el protocolo de 7 pasos para evaluaciones técnicas en vivo (con o sin IA), un caso resuelto de punta a punta con rúbrica de autoevaluación y las retrospectivas de cada intento.
 
+## Practicar sistemas medibles
+
+[`../system-design/laboratorio-sistemas-medibles.md`](../system-design/laboratorio-sistemas-medibles.md): construir sistemas con demanda simulada (carga, observabilidad, SLOs) para poder responder con experiencia real a "qué diseñaste, a qué escala y cómo lo mediste".
+
 ## Procesos
 
 Los procesos cerrados se mueven a [`archivo/`](archivo).
 
 | Proceso | Rol | Stack | Estado | Carpeta |
 |---|---|---|---|---|
-| Arkano | Senior Java Developer | Java 17+, Quarkus/Spring Boot, Kafka con SmallRye, PostgreSQL con JPA/Hibernate, hexagonal, resiliencia, JUnit 5 y Mockito | Cerrado con **oferta** (9-oct-2026): ingreso 21-oct-2026 en Yape Perú | [`archivo/arkano-senior-java-developer/`](archivo/arkano-senior-java-developer) · [`cheat-sheet.md`](cheat-sheet.md) se queda como consulta rápida |
+| Arkano | Senior Java Developer | Java 17+, Quarkus/Spring Boot, Kafka con SmallRye, PostgreSQL con JPA/Hibernate, hexagonal, resiliencia, JUnit 5 y Mockito | Cerrado con **oferta** (9-oct-2026): ingreso 21-oct-2026 (cliente en [`mi-ruta/`](../mi-ruta), privado) | [`archivo/arkano-senior-java-developer/`](archivo/arkano-senior-java-developer) · [`cheat-sheet.md`](cheat-sheet.md) se queda como consulta rápida |
 | SaludTools | Desarrollador(a) Senior | Java 21, Spring WebFlux, DDD, AWS, microservicios | Cerrado ([retrospectiva](kaizen/retrospectiva-2026-09-evaluacion-con-ia.md)) | [`archivo/saludtools-desarrollador-senior/`](archivo/saludtools-desarrollador-senior) |
 
 ## Pendientes de estudio (post-Arkano)
 
-Salen de las recomendaciones del Tech Lead ([retro](archivo/arkano-senior-java-developer/retro-entrevista-tecnica.md)) y sirven igual para el trabajo en Yape.
+Salen de las recomendaciones del Tech Lead ([retro](archivo/arkano-senior-java-developer/retro-entrevista-tecnica.md)) y sirven igual para el trabajo actual.
 
 - [ ] **Kafka, reintentos y fallos:** hacer el ejercicio de reintento + DLQ en [`practica-kafka-ejercicios.md`](../messaging-streaming/practica-kafka-ejercicios.md); repasar productor idempotente, Outbox y consumidor idempotente en [`kafka.md`](../messaging-streaming/kafka.md).
 - [ ] **Node.js / NestJS:** repasar [`frameworks/nestjs/`](../frameworks/nestjs) (ciclo de petición en [`request-lifecycle.md`](../frameworks/nestjs/request-lifecycle.md)) y el event loop.

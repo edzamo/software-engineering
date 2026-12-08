@@ -54,7 +54,7 @@ kubectl logs <pod>              # ¿qué dice?
 ```
 **Claves:** declarativo (describes el estado deseado); límites de recursos y sondas de salud; RBAC de mínimo privilegio; secretos fuera de git.
 
-👉 **Profundiza:** [`ws-devops/02-kubernetes`](https://github.com/edzamo/ws-devops/tree/main/02-kubernetes). Ver también [AKS](../cloud/azure/aks-kubernetes.md).
+👉 **Profundiza:** [`ws-devops/02-kubernetes`](https://github.com/edzamo/ws-devops/tree/main/02-kubernetes) (26 apuntes y 4 laboratorios). Ver también [AKS](../cloud/azure/aks-kubernetes.md).
 
 ## 3 · Ciclo de vida de un despliegue (el pipeline)
 **La idea en una frase:** una cadena automática que lleva un cambio desde el código hasta producción, **construyendo una sola vez** y probando en cada paso.
@@ -126,6 +126,9 @@ El pipeline corre en **GitHub Actions, Jenkins, Azure DevOps y AWS CodePipeline*
 **Medir si mejoras (DORA):** frecuencia de despliegue · tiempo de entrega · tasa de fallos · tiempo de recuperación.
 
 **Marcos de referencia (🔎 versión vigente):** OWASP DevSecOps Guideline · CIS Benchmarks · NIST SSDF · Twelve-Factor App.
+
+## 4b · Cuando algo se cae
+Respuesta a incidentes, runbooks, SLO y postmortem sin culpa: [`incidentes-y-postmortem.md`](incidentes-y-postmortem.md).
 
 ## 5 · Qué debe dominar cada nivel
 

@@ -1,6 +1,6 @@
 # Arkano — Senior Java Developer
 
-> **Proceso cerrado con oferta (9-oct-2026).** Arkano me ofreció Senior Java Developer (Application Developer III) para el cliente Yape Perú, inicio el 21-oct-2026. Lo aprendido está en [`retro-entrevista-tecnica.md`](retro-entrevista-tecnica.md) y en [`kaizen/`](../../kaizen). Este documento queda como material de consulta; la versión de bolsillo vive en [`../../cheat-sheet.md`](../../cheat-sheet.md).
+> **Proceso cerrado con oferta (9-oct-2026).** Arkano me ofreció Senior Java Developer (Application Developer III) para un cliente de la región, inicio el 21-oct-2026. Lo aprendido está en [`retro-entrevista-tecnica.md`](retro-entrevista-tecnica.md) y en [`kaizen/`](../../kaizen). Este documento queda como material de consulta; la versión de bolsillo vive en [`../../cheat-sheet.md`](../../cheat-sheet.md).
 
 Java 17+ con **Quarkus** o Spring Boot, **Kafka con SmallRye Reactive Messaging**, **PostgreSQL con JPA/Hibernate**, **arquitectura hexagonal**, **resiliencia** y **testing con JUnit 5 y Mockito**, para una consultora que construye soluciones para clientes de la región.
 
@@ -100,8 +100,6 @@ Java 17+ con **Quarkus** o Spring Boot, **Kafka con SmallRye Reactive Messaging*
 1. **Azure pesa mucho.** Es su identidad. Aunque el rol sea Java, espera preguntas sobre cómo despliegas y consumes servicios en Azure.
 2. **Perfil de consultor.** Comunicarte con el cliente, explicar decisiones y adaptarte a stacks heredados importa tanto como la técnica.
 3. **Calidad y seguridad como disciplina**: pruebas, código limpio, OWASP, documentación de APIs.
-
-> Sobre Yape: el link que pegaste es de Yape, pero la vacante es de Arkano y en la web de Yape no hay mención a Arkano. Si en la entrevista te dicen que el proyecto es para un cliente en concreto, anótalo y estudia ese dominio. Si no, ignóralo.
 
 ---
 
@@ -768,7 +766,7 @@ Prepara una historia por cada una, con formato **STAR** (situación, tarea, acci
 - ¿Cómo es el ciclo de entrega: pipelines, entornos, revisiones de código?
 - ¿Cómo se ve el éxito en los primeros 90 días?
 - ¿Cómo se eligen las certificaciones Microsoft y cuánto tiempo se dedica a estudiar?
-- ¿Cómo sería la contratación (modalidad, moneda, país de contrato)? Sobre todo si es remoto desde Perú.
+- ¿Cómo sería la contratación (modalidad, moneda, país de contrato)? Sobre todo si es remoto desde otro país.
 
 ---
 

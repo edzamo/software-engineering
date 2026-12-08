@@ -2,7 +2,7 @@
 
 Cómo se comunican los sistemas de forma **asíncrona**: colas, pub/sub y streaming de eventos. Qué tecnología hay, y sobre todo **cuándo elegir una y cuándo otra**.
 
-> Kafka tiene su propio documento a fondo: [`kafka.md`](kafka.md) (arquitectura, cluster, KRaft, topics, particiones, payload, headers, y uso en banca). Los disparadores por tiempo (Quartz: jobs programados que leen una tabla y publican a un tópico) están en [`quartz-scheduler.md`](quartz-scheduler.md). Los patrones que se apoyan en esto (Saga, Outbox, Circuit Breaker) están en [`microservices-patterns/`](../microservices-patterns).
+> Kafka tiene su propio documento a fondo: [`kafka.md`](kafka.md) (arquitectura, cluster, KRaft, topics, particiones, payload, headers, y uso en banca). Los disparadores por tiempo (Quartz: jobs programados que leen una tabla y publican a un tópico) están en [`quartz-scheduler.md`](quartz-scheduler.md). Para colas con enrutamiento, ack, reintentos y DLQ: [`rabbitmq.md`](rabbitmq.md). Los patrones que se apoyan en esto (Saga, Outbox, Circuit Breaker) están en [`microservices-patterns/`](../microservices-patterns).
 
 ## 🍎 Con manzanas (empieza aquí)
 

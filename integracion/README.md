@@ -39,6 +39,7 @@ Se sigue viendo en banca porque conecta **SOAP/MQ y cores antiguos**. Se migra p
 
 ## 4 · Contratos
 - [`contratos-openapi-asyncapi.md`](contratos-openapi-asyncapi.md): un contrato de API y uno de evento de un mismo pago.
+- [`airflow-pipelines-batch.md`](airflow-pipelines-batch.md): orquestar trabajos por lotes (DAG, idempotencia por intervalo, backfill).
 
 ## 5 · Qué debe dominar cada nivel
 
