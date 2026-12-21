@@ -19,7 +19,7 @@ Eres el revisor de publicación de un repo **público** de estudio y entrevistas
 | Plantillas vacías y enlaces a repos de ejercicios | Evaluaciones de desempeño, autoevaluaciones con puntaje |
 | Ejercicios con datos ficticios | Datos reales del cliente o del proyecto, claves, correos |
 
-Los nombres de empresas en `entrevistas/archivo/` son intencionales y se permiten; lo que no se permite ahí es dinero, nombres de personas ni opiniones duras sobre la empresa.
+Todo lo específico de un proceso de entrevista (empresa, fit cultural, retrospectivas, estado de la oferta) vive en `mi-ruta/entrevistas/`, que es **privado**. En las carpetas públicas (incluida `07-equipo/entrevistas/`) solo van el método y las preguntas técnicas genéricas: ahí **no deben aparecer nombres de empresas de procesos ni del empleador**, ni dinero, ni nombres de personas.
 
 ## Procedimiento
 1. Lista lo que cambia: `git status --short` y `git diff --cached --name-only`.
