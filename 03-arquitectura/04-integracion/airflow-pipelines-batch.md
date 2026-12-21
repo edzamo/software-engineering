@@ -2,7 +2,7 @@
 
 Cómo se orquestan trabajos que corren **por horario o por dependencia** (no por mensaje): cargas diarias, señales de ranking, reportes.
 
-> Relacionado: [`README.md`](README.md) (orquestación vs coreografía), [`../messaging-streaming/quartz-scheduler.md`](../05-mensajeria/quartz-scheduler.md) (otro scheduler), [`../system-design/caso-buscador-subastas.md`](../../04-system-design/caso-buscador-subastas.md).
+> Relacionado: [`README.md`](README.md) (orquestación vs coreografía), [`../messaging-streaming/quartz-scheduler.md`](../05-mensajeria/quartz-scheduler.md) (otro scheduler), [`../system-design/caso-buscador-subastas.md`](../../04-system-design/02-casos/caso-buscador-subastas.md).
 
 ## 🍎 Con la frutería
 Airflow es el **jefe de turno con una lista de tareas nocturnas**: "1.º cuenta las cajas vendidas, 2.º con ese conteo arma el cartel de lo más popular, 3.º cuelga el cartel". Si el paso 1 falla, **no sigue al 2** y avisa. Si ayer no se hizo, puede **rehacer ayer** sin duplicar nada.

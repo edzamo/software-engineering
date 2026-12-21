@@ -278,6 +278,11 @@ El pipeline corre en **GitHub Actions, Jenkins, Azure DevOps y AWS CodePipeline*
 
 **Marcos de referencia (🔎 versión vigente):** OWASP DevSecOps Guideline · CIS Benchmarks · NIST SSDF · Twelve-Factor App.
 
+## 4a · Ramas, ambientes, flags y observabilidad
+- Estrategia de ramas (Git Flow vs. trunk-based), camino a producción, feature flags y rollback: [`entrega-y-ramas.md`](entrega-y-ramas.md).
+- Logs, métricas, trazas y SLI/SLO: [`observabilidad.md`](observabilidad.md).
+- Secretos y datos personales: [`seguridad-de-apis.md`](../../03-arquitectura/04-integracion/seguridad-de-apis.md).
+
 ## 4b · Cuando algo se cae
 Respuesta a incidentes, runbooks, SLO y postmortem sin culpa: [`incidentes-y-postmortem.md`](incidentes-y-postmortem.md).
 

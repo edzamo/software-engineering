@@ -2,7 +2,7 @@
 
 **CQRS** (*Command Query Responsibility Segregation*): **separar quién cambia los datos de quién los consulta**, cada uno con su propio modelo, y mantenerlos sincronizados con **eventos**. Aquí se ve como **patrón de microservicios**, con Kafka como pegamento.
 
-> Esta página reúne los **dos enfoques** de CQRS: como **patrón de microservicios** con Kafka (secciones 1 a 10) y como **modelado de dominio** con DDD y hexagonal (sección 11). Relacionado: [`README.md`](README.md) (Outbox, Saga, resiliencia) · [`event-sourcing.md`](event-sourcing.md) · [`../05-mensajeria/kafka.md`](../05-mensajeria/kafka.md) · [`../../04-system-design/caso-transferencias-asincronas.md`](../../04-system-design/caso-transferencias-asincronas.md).
+> Esta página reúne los **dos enfoques** de CQRS: como **patrón de microservicios** con Kafka (secciones 1 a 10) y como **modelado de dominio** con DDD y hexagonal (sección 11). Relacionado: [`README.md`](README.md) (Outbox, Saga, resiliencia) · [`event-sourcing.md`](event-sourcing.md) · [`../05-mensajeria/kafka.md`](../05-mensajeria/kafka.md) · [`../../04-system-design/caso-transferencias-asincronas.md`](../../04-system-design/02-casos/caso-transferencias-asincronas.md).
 
 ## 🍎 Con manzanas (empieza aquí)
 
@@ -133,7 +133,7 @@ Para poder releer necesitas **retención suficiente** o un topic **compactado** 
 | **Leer del modelo de escritura** un rato | Para esa entidad recién modificada, consultar la BD de escritura |
 | **Aviso en tiempo real** | Notificar a la UI cuando la vista se actualice (WebSocket, Web PubSub, Redis pub/sub) |
 
-> **Tu proyecto lo hacía a medias:** en tus servicios de transferencias, la bandeja del usuario era una **vista** y el aviso por **Redis pub/sub** era justo la estrategia de "notificar a la UI cuando cambia el estado". Es CQRS aplicado sin nombrarlo. Ver [`../system-design/caso-transferencias-asincronas.md`](../../04-system-design/caso-transferencias-asincronas.md).
+> **Tu proyecto lo hacía a medias:** en tus servicios de transferencias, la bandeja del usuario era una **vista** y el aviso por **Redis pub/sub** era justo la estrategia de "notificar a la UI cuando cambia el estado". Es CQRS aplicado sin nombrarlo. Ver [`../system-design/caso-transferencias-asincronas.md`](../../04-system-design/02-casos/caso-transferencias-asincronas.md).
 
 ## 5. Variantes y relaciones
 
@@ -171,7 +171,7 @@ Para poder releer necesitas **retención suficiente** o un topic **compactado** 
 | Aviso a la UI | **Web PubSub / SignalR** | AppSync / API Gateway WebSocket | Firebase / Pub/Sub |
 | Monitorear el lag | **Application Insights** / métricas de Event Hubs | CloudWatch | Cloud Monitoring |
 
-> Los nombres de servicios cambian: confírmalos antes de citarlos. Más equivalencias entre nubes: [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/caso-pasarela-pagos-cloud.md).
+> Los nombres de servicios cambian: confírmalos antes de citarlos. Más equivalencias entre nubes: [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/02-casos/caso-pasarela-pagos-cloud.md).
 
 ## 8. Cómo se ve en hexagonal y en pruebas
 

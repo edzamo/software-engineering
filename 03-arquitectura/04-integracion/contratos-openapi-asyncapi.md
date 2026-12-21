@@ -88,4 +88,4 @@ operations:
 ## 5 · Práctica
 Los ejercicios (validar los contratos, generar un mock y un cliente) viven en el repo de ejercicios, no aquí.
 
-Relacionado: [`README.md`](README.md) · [`microservices-patterns/README.md`](../03-patrones-distribuidos/README.md) (API-first) · [`system-design/03-api-styles.md`](../../04-system-design/03-api-styles.md).
+Relacionado: [`README.md`](README.md) · [`microservices-patterns/README.md`](../03-patrones-distribuidos/README.md) (API-first) · [`system-design/03-api-styles.md`](../../04-system-design/01-escala-y-datos/03-api-styles.md).

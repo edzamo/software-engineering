@@ -39,6 +39,7 @@ Se sigue viendo en banca porque conecta **SOAP/MQ y cores antiguos**. Se migra p
 
 ## 4 · Contratos
 - [`contratos-openapi-asyncapi.md`](contratos-openapi-asyncapi.md): un contrato de API y uno de evento de un mismo pago.
+- [`seguridad-de-apis.md`](seguridad-de-apis.md): operación pública vs. autenticada, token técnico, datos personales y secretos.
 - [`airflow-pipelines-batch.md`](airflow-pipelines-batch.md): orquestar trabajos por lotes (DAG, idempotencia por intervalo, backfill).
 
 ## 5 · Qué debe dominar cada nivel
@@ -48,6 +49,6 @@ Se sigue viendo en banca porque conecta **SOAP/MQ y cores antiguos**. Se migra p
 | Diferencia API, cola y evento | Cuándo gateway, cuándo broker; contrato primero | Dónde **no** poner lógica (bus gordo), cómo gobernar versiones y reuso |
 
 ## 6 · Pendiente de estudiar (se completa al graduarse)
-OAuth2/OIDC y mTLS · observabilidad (trazas, métricas, logs) · CDC. Seguimiento privado; aquí solo entra el concepto ya cerrado.
+OAuth2/OIDC y mTLS (orientación en [`seguridad-de-apis.md`](seguridad-de-apis.md) §5) · observabilidad a fondo (base en [`observabilidad.md`](../../05-plataforma/devops/observabilidad.md)) · CDC. Seguimiento privado; aquí solo entra el concepto ya cerrado.
 
-Relacionado: [`system-design/03-api-styles.md`](../../04-system-design/03-api-styles.md) · [`messaging-streaming/`](../05-mensajeria) · [`cloud/`](../../05-plataforma/cloud/README.md).
+Relacionado: [`system-design/03-api-styles.md`](../../04-system-design/01-escala-y-datos/03-api-styles.md) · [`messaging-streaming/`](../05-mensajeria) · [`cloud/`](../../05-plataforma/cloud/README.md).

@@ -52,7 +52,7 @@ Es exactamente lo mismo:
 
 Casi todo trade-off de arquitectura es una de estas:
 
-1. **Consistencia ↔ Disponibilidad** (CAP): ¿dato siempre exacto o sistema siempre respondiendo? Ver [`system-design/02-databases-sql-vs-nosql.md`](../../04-system-design/02-databases-sql-vs-nosql.md).
+1. **Consistencia ↔ Disponibilidad** (CAP): ¿dato siempre exacto o sistema siempre respondiendo? Ver [`system-design/02-databases-sql-vs-nosql.md`](../../04-system-design/01-escala-y-datos/02-databases-sql-vs-nosql.md).
 2. **Simplicidad ↔ Flexibilidad**: ¿lo más simple que funciona hoy o preparado para cambios futuros? (YAGNI, ver [`clean-code/`](../../01-fundamentos/clean-code)).
 3. **Velocidad de entrega ↔ Calidad / deuda técnica**: ¿sale hoy o sale bien?
 4. **Costo ↔ Rendimiento**: ¿más máquinas o más optimización?

@@ -2,7 +2,7 @@
 
 Qué es Redis, para qué se usa en un backend (caché, sesiones, pub/sub, límites de uso, bloqueos) y cómo lo ofrece Azure.
 
-> Volver al mapa de Azure: [`README.md`](README.md) · Equivalente en AWS: ElastiCache en [`../aws/`](../aws) · Tu uso en el banco: [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/caso-transferencias-asincronas.md) (aviso a la interfaz por Redis pub/sub)
+> Volver al mapa de Azure: [`README.md`](README.md) · Equivalente en AWS: ElastiCache en [`../aws/`](../aws) · Tu uso en el banco: [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/02-casos/caso-transferencias-asincronas.md) (aviso a la interfaz por Redis pub/sub)
 
 ## 🍎 Con manzanas (empieza aquí)
 
@@ -79,7 +79,7 @@ Guardar la sesión en Redis permite que **varias instancias** del servicio compa
 `INCR clave` y `EXPIRE clave 60`: cuentas las peticiones por minuto de un cliente; si pasa del límite, respondes `429`.
 
 ### 3.4 · Idempotencia (muy útil en pagos)
-`SET llave valor NX EX 86400` guarda la llave **solo si no existe** (`NX`) y la hace caducar. Si devuelve que ya existía, la operación **ya se procesó**: es una forma rápida de evitar duplicados antes de ir a la base. Ver [`../../system-design/caso-pasarela-pagos.md`](../../../04-system-design/caso-pasarela-pagos.md).
+`SET llave valor NX EX 86400` guarda la llave **solo si no existe** (`NX`) y la hace caducar. Si devuelve que ya existía, la operación **ya se procesó**: es una forma rápida de evitar duplicados antes de ir a la base. Ver [`../../system-design/caso-pasarela-pagos.md`](../../../04-system-design/02-casos/caso-pasarela-pagos.md).
 
 ### 3.5 · Lock distribuido
 `SET lock:tarea id NX PX 30000`: solo una instancia obtiene el candado y lo libera al terminar. **Cuidado:** un lock con expiración no da garantías perfectas (si el proceso se pausa y el candado caduca, otro entra). Para corrección estricta, apóyate en la base de datos (restricciones únicas, bloqueo optimista) y trata el lock de Redis como una **optimización**.

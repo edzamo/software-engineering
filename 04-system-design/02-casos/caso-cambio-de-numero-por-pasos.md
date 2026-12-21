@@ -3,7 +3,7 @@
 Una app de pagos móvil necesita que el usuario **recupere su cuenta cuando ya no tiene su número** (cambió de chip y no le llega el SMS). Se valida su identidad con el **documento nacional** contra el **registro civil**, en varios pasos, con una **funcionalidad que se enciende y apaga sin desplegar** y con **estado temporal en Redis**.
 
 > Caso anonimizado: sin nombres de banco, empresa, país ni códigos internos. Lo que importa es el patrón.
-> Relacionado: [`03-api-styles.md`](03-api-styles.md) (GraphQL) · [`../cloud/azure/redis-cache.md`](../05-plataforma/cloud/azure/redis-cache.md) · [`../integracion/`](../03-arquitectura/04-integracion) · [`caso-transferencias-asincronas.md`](caso-transferencias-asincronas.md) (idempotencia y reintentos)
+> Relacionado: [`de-producto-a-tecnologia.md`](../00-producto-y-negocio/de-producto-a-tecnologia.md) (cómo se traduce el pedido de producto a este diseño) · [`entrega-y-ramas.md`](../../05-plataforma/devops/entrega-y-ramas.md) (feature flags) · [`seguridad-de-apis.md`](../../03-arquitectura/04-integracion/seguridad-de-apis.md) · [`03-api-styles.md`](../01-escala-y-datos/03-api-styles.md) (GraphQL) · [`../cloud/azure/redis-cache.md`](../../05-plataforma/cloud/azure/redis-cache.md) · [`../integracion/`](../../03-arquitectura/04-integracion) · [`caso-transferencias-asincronas.md`](caso-transferencias-asincronas.md) (idempotencia y reintentos)
 
 ## 🍎 Con manzanas (empieza aquí)
 
@@ -162,4 +162,4 @@ Modelos mentales que salen de aquí:
 
 ## 9. Por qué este caso es de arquitecto
 
-No es el código: es **dónde vive cada responsabilidad** (BFF vs micro), **qué estado es temporal** (Redis) vs **verdad** (core), **cómo se lanza** (toggle) y **qué se decide no construir** (la query extra). Para practicarlo con carga y métricas: [`laboratorio-sistemas-medibles.md`](laboratorio-sistemas-medibles.md) (Lab 1).
+No es el código: es **dónde vive cada responsabilidad** (BFF vs micro), **qué estado es temporal** (Redis) vs **verdad** (core), **cómo se lanza** (toggle) y **qué se decide no construir** (la query extra). Para practicarlo con carga y métricas: [`laboratorio-sistemas-medibles.md`](../03-practica/laboratorio-sistemas-medibles.md) (Lab 1).

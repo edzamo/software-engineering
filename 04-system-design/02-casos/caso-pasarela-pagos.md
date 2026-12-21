@@ -23,7 +23,7 @@ Una pasarela de pagos es **la caja de la frutería conectada al banco**. Cobrar 
 | **Conciliación** | Cuadrar la caja con el banco al cierre |
 | **CQRS** | El libro de ventas (escribir) y la pizarra de resumen (consultar rápido) |
 
-Glosario: [`../messaging-streaming/glosario.md`](../03-arquitectura/05-mensajeria/glosario.md).
+Glosario: [`../messaging-streaming/glosario.md`](../../03-arquitectura/05-mensajeria/glosario.md).
 
 ### Qué debes dominar según tu nivel
 
@@ -53,16 +53,16 @@ graph TB
 
 | Tema usado en el caso | Dónde profundizar |
 |---|---|
-| Quartz, tablas `QRTZ_*`, cluster, misfire, Polling Publisher | [`../messaging-streaming/quartz-scheduler.md`](../03-arquitectura/05-mensajeria/quartz-scheduler.md) |
-| Tópicos, particiones, key, headers, `acks=all`, DLT, seguridad en banca | [`../messaging-streaming/kafka.md`](../03-arquitectura/05-mensajeria/kafka.md) |
-| Elegir cola vs log vs pub/sub | [`../messaging-streaming/README.md`](../03-arquitectura/05-mensajeria/README.md) |
-| Outbox, Saga, idempotencia, Circuit Breaker, Bulkhead, API Gateway | [`../microservices-patterns/`](../03-arquitectura/03-patrones-distribuidos) |
-| CQRS (consulta de estado separada de la escritura) | [`../ddd/cqrs.md`](../03-arquitectura/03-patrones-distribuidos/cqrs.md), [`../ddd/domain-events.md`](../03-arquitectura/02-ddd/domain-events.md) |
-| Escalado, caché, réplicas de lectura | [`01-scale-from-zero-to-millions.md`](01-scale-from-zero-to-millions.md) |
-| ACID, CAP, SQL vs NoSQL | [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md) |
-| Estilo de la API de entrada | [`03-api-styles.md`](03-api-styles.md) |
-| Estructura interna de cada servicio | [`../software-architectures/`](../03-arquitectura/01-estilos-de-aplicacion) |
-| Seguridad (OWASP, JWT, mTLS) | [`../frameworks/spring-boot/security.md`](../02-lenguajes-y-frameworks/frameworks/spring-boot/security.md) |
+| Quartz, tablas `QRTZ_*`, cluster, misfire, Polling Publisher | [`../messaging-streaming/quartz-scheduler.md`](../../03-arquitectura/05-mensajeria/quartz-scheduler.md) |
+| Tópicos, particiones, key, headers, `acks=all`, DLT, seguridad en banca | [`../messaging-streaming/kafka.md`](../../03-arquitectura/05-mensajeria/kafka.md) |
+| Elegir cola vs log vs pub/sub | [`../messaging-streaming/README.md`](../../03-arquitectura/05-mensajeria/README.md) |
+| Outbox, Saga, idempotencia, Circuit Breaker, Bulkhead, API Gateway | [`../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos) |
+| CQRS (consulta de estado separada de la escritura) | [`../ddd/cqrs.md`](../../03-arquitectura/03-patrones-distribuidos/cqrs.md), [`../ddd/domain-events.md`](../../03-arquitectura/02-ddd/domain-events.md) |
+| Escalado, caché, réplicas de lectura | [`01-scale-from-zero-to-millions.md`](../01-escala-y-datos/01-scale-from-zero-to-millions.md) |
+| ACID, CAP, SQL vs NoSQL | [`02-databases-sql-vs-nosql.md`](../01-escala-y-datos/02-databases-sql-vs-nosql.md) |
+| Estilo de la API de entrada | [`03-api-styles.md`](../01-escala-y-datos/03-api-styles.md) |
+| Estructura interna de cada servicio | [`../software-architectures/`](../../03-arquitectura/01-estilos-de-aplicacion) |
+| Seguridad (OWASP, JWT, mTLS) | [`../frameworks/spring-boot/security.md`](../../02-lenguajes-y-frameworks/frameworks/spring-boot/security.md) |
 
 ---
 
@@ -211,7 +211,7 @@ erDiagram
 - **`PAGO_EVENTO`:** sirve de **auditoría** y de **tabla outbox** (con `estado_publicacion`: `PENDIENTE` → `PUBLICADO`).
 - **`PAGO_PROGRAMADO`:** lo que Quartz recoge cuando llega la hora.
 - **`FLUJO_CONFIG`:** 🔎 una "tabla parametrizada": hora (cron), tópico de entrada y tópico de salida de cada flujo. **Cambiar el comportamiento es cambiar una fila, sin redesplegar.**
-- **Tablas `QRTZ_*`:** las gestiona Quartz (ver [`quartz-scheduler.md`](../03-arquitectura/05-mensajeria/quartz-scheduler.md)).
+- **Tablas `QRTZ_*`:** las gestiona Quartz (ver [`quartz-scheduler.md`](../../03-arquitectura/05-mensajeria/quartz-scheduler.md)).
 
 ## 6. Máquina de estados del pago
 
@@ -306,10 +306,10 @@ Un job de Quartz a una hora fija compara los pagos del día con el archivo o la 
 
 | Decisión | Por qué | Alternativa y su costo |
 |---|---|---|
-| **BD relacional transaccional** para el pago | El dinero necesita ACID; el modelo es relacional | NoSQL: consistencia eventual, mal ajuste para el libro de pagos ([`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md)) |
+| **BD relacional transaccional** para el pago | El dinero necesita ACID; el modelo es relacional | NoSQL: consistencia eventual, mal ajuste para el libro de pagos ([`02-databases-sql-vs-nosql.md`](../01-escala-y-datos/02-databases-sql-vs-nosql.md)) |
 | **Outbox** para publicar eventos | Guardar y publicar sin transacción distribuida | Publicar directo: inconsistencias si uno de los dos falla |
 | **Mensajería asíncrona** entre pago y banco | Absorbe picos, desacopla, permite reintentos | Síncrono: el banco lento tumba al servicio |
-| **Kafka (log)** y no una cola simple | Auditoría, releer eventos, varios consumidores (notificaciones, conciliación, analítica) | Cola (SQS, Service Bus): más simple, pero sin historial releíble ([`../messaging-streaming/README.md`](../03-arquitectura/05-mensajeria/README.md)) |
+| **Kafka (log)** y no una cola simple | Auditoría, releer eventos, varios consumidores (notificaciones, conciliación, analítica) | Cola (SQS, Service Bus): más simple, pero sin historial releíble ([`../messaging-streaming/README.md`](../../03-arquitectura/05-mensajeria/README.md)) |
 | **Quartz** para lo temporal | Disparadores persistentes, dinámicos, en cluster, con misfire | `@Scheduled` + lock; mensajes programados del broker; serverless timer |
 | **Configuración en tabla** (cron, tópicos) | Cambiar horarios y rutas sin redesplegar | Config en código o YAML: redespliegue por cada cambio |
 | **Key = cuenta origen** en Kafka | Orden de los eventos por cuenta | Sin key: sin orden por entidad |
@@ -326,7 +326,7 @@ Un job de Quartz a una hora fija compara los pagos del día con el archivo o la 
 | Consumidor | Tabla de eventos procesados por `eventId` y transición de estado condicional (`UPDATE ... WHERE estado = 'EN_PROCESO'`) |
 | Hacia el banco | Misma llave de idempotencia o consulta de estado antes de reintentar |
 | Orden | Key por cuenta en Kafka; `version` en `PAGO` (bloqueo optimista) |
-| Flujo largo | **Saga**: si falla un paso, compensar (reversa) ([`../microservices-patterns/`](../03-arquitectura/03-patrones-distribuidos)) |
+| Flujo largo | **Saga**: si falla un paso, compensar (reversa) ([`../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos)) |
 
 ## 10. Modos de falla
 
@@ -345,7 +345,7 @@ Un job de Quartz a una hora fija compara los pagos del día con el archivo o la 
 
 ## 11. Escalado y cuellos de botella
 
-- **Servicios sin estado** (Pagos, Procesador): escalado horizontal tras el balanceador y consumidores en un grupo ([`01-scale-from-zero-to-millions.md`](01-scale-from-zero-to-millions.md)).
+- **Servicios sin estado** (Pagos, Procesador): escalado horizontal tras el balanceador y consumidores en un grupo ([`01-scale-from-zero-to-millions.md`](../01-escala-y-datos/01-scale-from-zero-to-millions.md)).
 - **Kafka:** más particiones permiten más consumidores del procesador.
 - **Quartz:** el cuello de botella es la **base de datos** de los locks. Mitigación: pocos triggers que cada uno procese **lotes**, y no un trigger por pago. Si se necesitaran miles de disparos individuales por segundo, usar mensajes programados del broker o un workflow engine.
 - **BD de pagos:** índices, particionado por fecha, archivado histórico, réplicas para lectura.
@@ -355,7 +355,7 @@ Un job de Quartz a una hora fija compara los pagos del día con el archivo o la 
 
 - **Borde:** API Gateway con OAuth2/JWT, rate limit y validación de entrada (OWASP A01, A03, A07).
 - **Entre servicios:** mTLS y credenciales de corta vida.
-- **Kafka:** TLS, SASL, **ACLs por tópico** y por grupo, cifrado en reposo ([`../messaging-streaming/kafka.md`](../03-arquitectura/05-mensajeria/kafka.md)).
+- **Kafka:** TLS, SASL, **ACLs por tópico** y por grupo, cifrado en reposo ([`../messaging-streaming/kafka.md`](../../03-arquitectura/05-mensajeria/kafka.md)).
 - **Datos sensibles:** tokenizar o cifrar número de tarjeta y cuentas (PCI DSS); no loguear payloads; enmascarar.
 - **Secretos:** gestor de secretos (Key Vault, Secrets Manager), nunca en el repo.
 - **Auditoría:** el historial de `PAGO_EVENTO` es inmutable (solo inserciones).
@@ -402,12 +402,12 @@ Frase útil: *"El diseño es el mismo; cambia el soporte. Lo temporal pasa de Qu
 
 | Pregunta | Respuesta en una línea | Documento |
 |---|---|---|
-| ¿Por qué Quartz y no `@Scheduled`? | Persistencia, cluster, misfire y programación dinámica | [`quartz-scheduler.md`](../03-arquitectura/05-mensajeria/quartz-scheduler.md) |
+| ¿Por qué Quartz y no `@Scheduled`? | Persistencia, cluster, misfire y programación dinámica | [`quartz-scheduler.md`](../../03-arquitectura/05-mensajeria/quartz-scheduler.md) |
 | ¿Cómo evitas cobrar dos veces? | Idempotency-Key, estado condicional, consumidor idempotente, llave hacia el banco | Sección 9 |
 | ¿Qué haces si el banco no responde? | `PENDIENTE_CONFIRMACION`, consulta de estado y conciliación, nunca reintento ciego | Sección 6 |
-| ¿Por qué Kafka y no una cola? | Historial releíble, varios consumidores, orden por cuenta | [`kafka.md`](../03-arquitectura/05-mensajeria/kafka.md) |
-| ¿Cómo publicas el evento sin inconsistencias? | Transactional Outbox | [`../microservices-patterns/`](../03-arquitectura/03-patrones-distribuidos) |
-| ¿Dónde está CQRS? | La consulta de estado usa una vista de lectura alimentada por eventos | [`../ddd/cqrs.md`](../03-arquitectura/03-patrones-distribuidos/cqrs.md) |
+| ¿Por qué Kafka y no una cola? | Historial releíble, varios consumidores, orden por cuenta | [`kafka.md`](../../03-arquitectura/05-mensajeria/kafka.md) |
+| ¿Cómo publicas el evento sin inconsistencias? | Transactional Outbox | [`../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos) |
+| ¿Dónde está CQRS? | La consulta de estado usa una vista de lectura alimentada por eventos | [`../ddd/cqrs.md`](../../03-arquitectura/03-patrones-distribuidos/cqrs.md) |
 | ¿Qué escala y qué no? | Servicios y consumidores sí; Quartz depende de la BD | Sección 11 |
 | ¿Cómo lo harías en Azure? | Functions Timer o Service Bus programado, Event Hubs, APIM | Sección 14 |
 

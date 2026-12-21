@@ -226,7 +226,7 @@ Ejemplos de preguntas que calzan en este formato:
 | 6 min | "Migrá (en palabras) un endpoint de un monolito a un microservicio nuevo, sin downtime, ruta por ruta." (strangler fig) |
 | 5 min | "Una pantalla necesita datos de 4 servicios y es lenta. ¿Qué patrón aplicás y cómo mantenés la vista actualizada con Kafka?" (CQRS, ver [`cqrs.md`](cqrs.md)) |
 
-Caso integrado: [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/caso-pasarela-pagos.md) (Outbox, Saga, Circuit Breaker, Bulkhead e idempotencia en una pasarela de pagos), y [`../messaging-streaming/`](../05-mensajeria) para la mensajería y los disparadores programados.
+Caso integrado: [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/02-casos/caso-pasarela-pagos.md) (Outbox, Saga, Circuit Breaker, Bulkhead e idempotencia en una pasarela de pagos), y [`../messaging-streaming/`](../05-mensajeria) para la mensajería y los disparadores programados.
 
 Relacionado: [`hexagonal-architecture.md`](../01-estilos-de-aplicacion/hexagonal-architecture.md) para la estructura interna de cada servicio, [`frameworks/spring-boot/webflux.md`](../../02-lenguajes-y-frameworks/frameworks/spring-boot/webflux.md) para cómo se implementa la comunicación no bloqueante, [`cloud/aws/`](../../05-plataforma/cloud/aws) para los servicios AWS que sostienen estos patrones (SQS, SNS, DynamoDB, API Gateway, ALB), y [`ddd/cqrs.md`](cqrs.md) para CQRS como modelado de dominio (en este directorio, [`cqrs.md`](cqrs.md) cubre CQRS como patrón de microservicios con Kafka).
 

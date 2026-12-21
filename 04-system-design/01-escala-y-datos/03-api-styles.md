@@ -25,7 +25,7 @@ DELETE /appointments/{id}     → 204
 
 - Se apoya en la semántica **ya existente** de HTTP (verbos, status codes, caché vía `ETag`/`Cache-Control`) — un cliente HTTP genérico, un proxy, o un CDN ya saben qué hacer con eso sin lógica adicional.
 - El problema clásico de **over-fetching** (`GET /appointments/{id}` siempre trae 15 campos aunque el cliente solo necesite 2) o **under-fetching** (la vista necesita datos de 3 recursos distintos → 3 round-trips) es justamente lo que GraphQL ataca de raíz.
-- Errores contra `ProblemDetail`/RFC 7807 (ver [`../frameworks/spring-boot/webflux.md`](../02-lenguajes-y-frameworks/frameworks/spring-boot/webflux.md)) o el equivalente de Exception Filters en NestJS (ver [`../frameworks/nestjs/request-lifecycle.md`](../02-lenguajes-y-frameworks/frameworks/nestjs/request-lifecycle.md)) — un contrato de error consistente es parte de un buen diseño REST, no un detalle menor.
+- Errores contra `ProblemDetail`/RFC 7807 (ver [`../frameworks/spring-boot/webflux.md`](../../02-lenguajes-y-frameworks/frameworks/spring-boot/webflux.md)) o el equivalente de Exception Filters en NestJS (ver [`../frameworks/nestjs/request-lifecycle.md`](../../02-lenguajes-y-frameworks/frameworks/nestjs/request-lifecycle.md)) — un contrato de error consistente es parte de un buen diseño REST, no un detalle menor.
 
 ## GraphQL — el cliente pide la forma exacta que necesita
 
@@ -39,7 +39,7 @@ query {
 ```
 
 - Resuelve over/under-fetching por diseño — el cliente decide qué campos trae cada request, sin que el backend anticipe cada combinación posible con endpoints distintos.
-- El costo real no es de performance, es de **operación**: un único endpoint dificulta cachear por URL (a diferencia de REST, donde cada recurso tiene su propia URL cacheable), y una query mal diseñada por el cliente puede disparar N+1 en el resolver del backend (el mismo problema N+1 de [`../frameworks/spring-boot/spring-data.md`](../02-lenguajes-y-frameworks/frameworks/spring-boot/spring-data.md)/[`../frameworks/nestjs/persistence.md`](../02-lenguajes-y-frameworks/frameworks/nestjs/persistence.md), pero ahora a nivel de resolver de GraphQL) — se mitiga con **DataLoader** (batching + caching de resolvers dentro de una misma request).
+- El costo real no es de performance, es de **operación**: un único endpoint dificulta cachear por URL (a diferencia de REST, donde cada recurso tiene su propia URL cacheable), y una query mal diseñada por el cliente puede disparar N+1 en el resolver del backend (el mismo problema N+1 de [`../frameworks/spring-boot/spring-data.md`](../../02-lenguajes-y-frameworks/frameworks/spring-boot/spring-data.md)/[`../frameworks/nestjs/persistence.md`](../../02-lenguajes-y-frameworks/frameworks/nestjs/persistence.md), pero ahora a nivel de resolver de GraphQL) — se mitiga con **DataLoader** (batching + caching de resolvers dentro de una misma request).
 - Tiene sentido cuando **un equipo propio** controla ambos lados (frontend + backend) y las pantallas tienen necesidades de datos muy variables — pierde parte de su ventaja si el consumidor es un tercero externo que solo quiere "el recurso completo".
 
 ## gRPC — contratos estrictos para comunicación interna de alto volumen
@@ -65,7 +65,7 @@ graph LR
     S1 -->|gRPC, interno| S2
 ```
 
-Es común mezclar los tres: **REST o GraphQL** en el borde (lo que consume el frontend/terceros), **gRPC** para la comunicación interna entre microservicios donde el volumen y la latencia importan más que la legibilidad humana del payload. Ver [`microservices-patterns/README.md`](../03-arquitectura/03-patrones-distribuidos/README.md) para cómo esto se combina con comunicación síncrona/asíncrona (colas) — gRPC/REST/GraphQL son formas de comunicación **síncrona**; conviven con el patrón asíncrono (colas/eventos) para los casos donde el caller no necesita la respuesta ya.
+Es común mezclar los tres: **REST o GraphQL** en el borde (lo que consume el frontend/terceros), **gRPC** para la comunicación interna entre microservicios donde el volumen y la latencia importan más que la legibilidad humana del payload. Ver [`microservices-patterns/README.md`](../../03-arquitectura/03-patrones-distribuidos/README.md) para cómo esto se combina con comunicación síncrona/asíncrona (colas) — gRPC/REST/GraphQL son formas de comunicación **síncrona**; conviven con el patrón asíncrono (colas/eventos) para los casos donde el caller no necesita la respuesta ya.
 
 ## Drills de repaso
 
@@ -82,4 +82,4 @@ Es común mezclar los tres: **REST o GraphQL** en el borde (lo que consume el fr
 - [GraphQL — Official Documentation](https://graphql.org/learn/) — over-fetching/under-fetching, N+1 y DataLoader.
 - [gRPC — Official Documentation](https://grpc.io/docs/what-is-grpc/introduction/) — Protocol Buffers, streaming, casos de uso.
 
-Relacionado: [`microservices-patterns/README.md`](../03-arquitectura/03-patrones-distribuidos/README.md) para comunicación síncrona vs. asíncrona entre servicios, [`../frameworks/spring-boot/spring-data.md`](../02-lenguajes-y-frameworks/frameworks/spring-boot/spring-data.md) y [`../frameworks/nestjs/persistence.md`](../02-lenguajes-y-frameworks/frameworks/nestjs/persistence.md) para el problema N+1 del lado de persistencia (mismo concepto, otro nivel), y [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md) para el trade-off de consistencia que suele acompañar esta misma conversación de arquitectura.
+Relacionado: [`microservices-patterns/README.md`](../../03-arquitectura/03-patrones-distribuidos/README.md) para comunicación síncrona vs. asíncrona entre servicios, [`../frameworks/spring-boot/spring-data.md`](../../02-lenguajes-y-frameworks/frameworks/spring-boot/spring-data.md) y [`../frameworks/nestjs/persistence.md`](../../02-lenguajes-y-frameworks/frameworks/nestjs/persistence.md) para el problema N+1 del lado de persistencia (mismo concepto, otro nivel), y [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md) para el trade-off de consistencia que suele acompañar esta misma conversación de arquitectura.

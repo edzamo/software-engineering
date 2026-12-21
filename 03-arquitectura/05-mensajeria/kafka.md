@@ -320,7 +320,7 @@ Es donde más se usa: volumen alto, necesidad de auditoría, desacoplar sistemas
 - **Mensajes financieros estándar:** en mensajería interbancaria se usan formatos como **ISO 20022** (XML). Puede viajar como payload, a menudo envuelto en un envelope propio.
 - **Ventanas operativas:** procesos batch de cierre contra flujos continuos; reprocesar desde un offset o timestamp es una ventaja de Kafka.
 
-> Un caso de punta a punta con Kafka, Outbox y Quartz en una pasarela de pagos: [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/caso-pasarela-pagos.md).
+> Un caso de punta a punta con Kafka, Outbox y Quartz en una pasarela de pagos: [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/02-casos/caso-pasarela-pagos.md).
 
 ## 10. Exactly-once: qué es y qué no
 

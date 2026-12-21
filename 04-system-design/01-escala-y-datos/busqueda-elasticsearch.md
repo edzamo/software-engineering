@@ -2,7 +2,7 @@
 
 Cómo un buscador encuentra y **ordena** resultados entre millones de documentos, y cómo se mide si los ordena bien. Sirve igual para OpenSearch (el fork de Elasticsearch).
 
-> Relacionado: [`caso-buscador-subastas.md`](caso-buscador-subastas.md) (el caso completo), [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md), [`../microservices-patterns/cqrs.md`](../03-arquitectura/03-patrones-distribuidos/cqrs.md) (Elasticsearch como vista de lectura), [`../ai-engineering/conceptos/06-memoria-busqueda-y-rag.md`](../06-ia/ai-engineering/conceptos/06-memoria-busqueda-y-rag.md) (vectores y RAG).
+> Relacionado: [`caso-buscador-subastas.md`](../02-casos/caso-buscador-subastas.md) (el caso completo), [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md), [`../microservices-patterns/cqrs.md`](../../03-arquitectura/03-patrones-distribuidos/cqrs.md) (Elasticsearch como vista de lectura), [`../ai-engineering/conceptos/06-memoria-busqueda-y-rag.md`](../../06-ia/ai-engineering/conceptos/06-memoria-busqueda-y-rag.md) (vectores y RAG).
 
 ## 🍎 Con la frutería
 La base de datos es el **almacén**: sabe exactamente qué caja tiene cada fruta. Elasticsearch es el **índice alfabético pegado en la entrada**: dice "manzana → cajas 4, 9, 31" sin recorrer el almacén. Y la **relevancia** es el empleado que, entre las 31 cajas, pone **arriba la que el cliente probablemente quiere**.

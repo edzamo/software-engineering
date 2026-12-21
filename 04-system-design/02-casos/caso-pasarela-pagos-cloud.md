@@ -19,7 +19,7 @@ La misma pasarela de [`caso-pasarela-pagos.md`](caso-pasarela-pagos.md) (la solu
 
 **Lo que no cambia:** el sello "YA COBRADO" (idempotencia), el "no sé si el banco cobró" (estado pendiente) y cuadrar la caja al final (conciliación).
 
-Glosario: [`../messaging-streaming/glosario.md`](../03-arquitectura/05-mensajeria/glosario.md).
+Glosario: [`../messaging-streaming/glosario.md`](../../03-arquitectura/05-mensajeria/glosario.md).
 
 ### Qué debes dominar según tu nivel
 
@@ -260,7 +260,7 @@ Cuando hay que evitar el *lock-in* o correr en varias nubes o on-prem:
 - **Pagos en tiempo real 24/7:** los rieles de pago inmediato (transferencias instantáneas, billeteras) reducen la dependencia de los cortes diarios; la conciliación pasa a ser continua en lugar de nocturna.
 - **Costo por uso** en lugar de capacidad fija: hay que vigilar el costo a gran volumen.
 
-**Riesgos nuevos:** *lock-in*, límites propios de cada servicio (ver sección 4), dificultad para probar localmente (por eso LocalStack o emuladores; ver [`../cloud/aws/`](../05-plataforma/cloud/aws)), y mayor dispersión de piezas que hay que observar de punta a punta.
+**Riesgos nuevos:** *lock-in*, límites propios de cada servicio (ver sección 4), dificultad para probar localmente (por eso LocalStack o emuladores; ver [`../cloud/aws/`](../../05-plataforma/cloud/aws)), y mayor dispersión de piezas que hay que observar de punta a punta.
 
 ## 11. Cómo contarlo en una entrevista
 
@@ -286,12 +286,12 @@ Cuando hay que evitar el *lock-in* o correr en varias nubes o on-prem:
 ## Vínculos
 
 - Caso base *in-house*: [`caso-pasarela-pagos.md`](caso-pasarela-pagos.md)
-- Quartz a fondo y alternativas: [`../messaging-streaming/quartz-scheduler.md`](../03-arquitectura/05-mensajeria/quartz-scheduler.md)
-- Kafka y comparación de brokers: [`../messaging-streaming/kafka.md`](../03-arquitectura/05-mensajeria/kafka.md), [`../messaging-streaming/README.md`](../03-arquitectura/05-mensajeria/README.md)
-- Outbox, Saga, resiliencia: [`../microservices-patterns/`](../03-arquitectura/03-patrones-distribuidos)
-- CQRS: [`../ddd/cqrs.md`](../03-arquitectura/03-patrones-distribuidos/cqrs.md)
-- Servicios AWS y práctica con LocalStack: [`../cloud/aws/`](../05-plataforma/cloud/aws)
-- Escalado: [`01-scale-from-zero-to-millions.md`](01-scale-from-zero-to-millions.md)
+- Quartz a fondo y alternativas: [`../messaging-streaming/quartz-scheduler.md`](../../03-arquitectura/05-mensajeria/quartz-scheduler.md)
+- Kafka y comparación de brokers: [`../messaging-streaming/kafka.md`](../../03-arquitectura/05-mensajeria/kafka.md), [`../messaging-streaming/README.md`](../../03-arquitectura/05-mensajeria/README.md)
+- Outbox, Saga, resiliencia: [`../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos)
+- CQRS: [`../ddd/cqrs.md`](../../03-arquitectura/03-patrones-distribuidos/cqrs.md)
+- Servicios AWS y práctica con LocalStack: [`../cloud/aws/`](../../05-plataforma/cloud/aws)
+- Escalado: [`01-scale-from-zero-to-millions.md`](../01-escala-y-datos/01-scale-from-zero-to-millions.md)
 
 ## Fuentes consultadas
 

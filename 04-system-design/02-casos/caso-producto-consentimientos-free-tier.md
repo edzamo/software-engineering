@@ -3,7 +3,7 @@
 Un producto propio, ya lanzado, hecho por una sola persona: **un front, un back y credenciales de Google** para conectar servicios, todo sobre cuentas gratuitas. Es un caso pequeño a propósito: sirve para practicar a explicar un diseño sencillo, sus límites y cómo crecería.
 
 > Los puntos marcados con 🔎 son supuestos a confirmar con el producto real. Los números son ilustrativos.
-> Relacionado: [`01-scale-from-zero-to-millions.md`](01-scale-from-zero-to-millions.md) · [`03-api-styles.md`](03-api-styles.md)
+> Relacionado: [`01-scale-from-zero-to-millions.md`](../01-escala-y-datos/01-scale-from-zero-to-millions.md) · [`03-api-styles.md`](../01-escala-y-datos/03-api-styles.md)
 
 ## 🍎 Con manzanas
 

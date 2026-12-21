@@ -19,7 +19,7 @@ Es la frutería con cuatro formas de usar el libro de ventas: **a mano** (client
 
 ## Los 2 servicios de producción (banca)
 
-Además de las pruebas de concepto, construiste **dos consumidores de eventos en producción**: transferencias interbancarias y órdenes de transferencia al exterior (Spring Cloud Stream, Reactor, Azure Event Hubs con protocolo Kafka). Análisis completo, con riesgos y rediseño actual: [`../system-design/caso-transferencias-asincronas.md`](../../04-system-design/caso-transferencias-asincronas.md).
+Además de las pruebas de concepto, construiste **dos consumidores de eventos en producción**: transferencias interbancarias y órdenes de transferencia al exterior (Spring Cloud Stream, Reactor, Azure Event Hubs con protocolo Kafka). Análisis completo, con riesgos y rediseño actual: [`../system-design/caso-transferencias-asincronas.md`](../../04-system-design/02-casos/caso-transferencias-asincronas.md).
 
 | Servicio | Lo más rescatable |
 |---|---|

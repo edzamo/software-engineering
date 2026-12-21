@@ -2,7 +2,7 @@
 
 Diseñar el buscador de una plataforma de subastas global: millones de ítems, precios y tiempos que cambian cada segundo, muchos usuarios buscando a la vez. Es el mismo estilo que [`caso-pasarela-pagos.md`](caso-pasarela-pagos.md): fuente de verdad transaccional + eventos + vista de lectura.
 
-> Relacionado: [`busqueda-elasticsearch.md`](busqueda-elasticsearch.md), [`../messaging-streaming/rabbitmq.md`](../03-arquitectura/05-mensajeria/rabbitmq.md), [`../integracion/airflow-pipelines-batch.md`](../03-arquitectura/04-integracion/airflow-pipelines-batch.md), [`sql-tuning.md`](sql-tuning.md), [`../microservices-patterns/`](../03-arquitectura/03-patrones-distribuidos) (Outbox, CQRS), [`../devops/incidentes-y-postmortem.md`](../05-plataforma/devops/incidentes-y-postmortem.md).
+> Relacionado: [`busqueda-elasticsearch.md`](../01-escala-y-datos/busqueda-elasticsearch.md), [`../messaging-streaming/rabbitmq.md`](../../03-arquitectura/05-mensajeria/rabbitmq.md), [`../integracion/airflow-pipelines-batch.md`](../../03-arquitectura/04-integracion/airflow-pipelines-batch.md), [`sql-tuning.md`](../01-escala-y-datos/sql-tuning.md), [`../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos) (Outbox, CQRS), [`../devops/incidentes-y-postmortem.md`](../../05-plataforma/devops/incidentes-y-postmortem.md).
 
 ## 🍎 Con la frutería
 Una frutería con **subastas**: cada caja se vende al mejor postor y el precio sube minuto a minuto. El almacén (BD) es la verdad; el **índice de la entrada** (Elasticsearch) lo ve el cliente. Cuando alguien puja, hay que **avisar al índice** sin frenar la caja registradora. Un **cartel de "lo más buscado"** (Redis) evita contestar lo mismo mil veces, y un **contador nocturno** (Airflow) calcula qué cajas se mueven más para subirlas en la vitrina.
@@ -44,8 +44,8 @@ graph LR
 ## 3. Decisiones y trade-offs
 | Decisión | Alternativa | Por qué esta |
 |---|---|---|
-| **Outbox** en la misma transacción que el cambio | Publicar a la cola tras `commit` | Evita "guardé pero no avisé" (o al revés). Ver [`../microservices-patterns/`](../03-arquitectura/03-patrones-distribuidos) |
-| **Cola (RabbitMQ)** para indexar | Kafka | Trabajo por mensaje con *ack*, reintentos y DLQ; no se necesita reproducir historia. Kafka si el mismo flujo alimenta muchos consumidores o hay que reprocesar ([`../messaging-streaming/README.md`](../03-arquitectura/05-mensajeria/README.md)) |
+| **Outbox** en la misma transacción que el cambio | Publicar a la cola tras `commit` | Evita "guardé pero no avisé" (o al revés). Ver [`../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos) |
+| **Cola (RabbitMQ)** para indexar | Kafka | Trabajo por mensaje con *ack*, reintentos y DLQ; no se necesita reproducir historia. Kafka si el mismo flujo alimenta muchos consumidores o hay que reprocesar ([`../messaging-streaming/README.md`](../../03-arquitectura/05-mensajeria/README.md)) |
 | **Indexador idempotente** | Confiar en que no hay duplicados | La entrega es *al menos una vez*: se usa el `id` del ítem como `_id` y la **versión** del cambio (`version_type=external`) para que un mensaje viejo no pise a uno nuevo |
 | **Actualización parcial** de precio/tiempo | Reindexar el documento entero | Menos carga; pero cada actualización reescribe el documento (Lucene es inmutable): **agrupa** pujas rápidas en ventanas de 1–2 s |
 | **Tiempo restante calculado en la consulta** (`ends_at` como fecha) | Guardar "segundos restantes" | Un dato que cambia cada segundo no se indexa: se guarda la **fecha de fin** y se calcula al buscar |
@@ -64,7 +64,7 @@ graph LR
 | `ends_at` | date | Para "termina pronto" y excluir cerradas |
 | `vendedor_score`, `popularidad` | float | Señales de ranking (lote) |
 
-Ranking: BM25 del texto **+** `function_score` con popularidad, recencia y urgencia (poco tiempo restante). Los pesos se ajustan con NDCG offline y A/B online, no a ojo ([`busqueda-elasticsearch.md`](busqueda-elasticsearch.md)).
+Ranking: BM25 del texto **+** `function_score` con popularidad, recencia y urgencia (poco tiempo restante). Los pesos se ajustan con NDCG offline y A/B online, no a ojo ([`busqueda-elasticsearch.md`](../01-escala-y-datos/busqueda-elasticsearch.md)).
 
 ## 5. Qué se rompe y cómo se responde
 | Falla | Síntoma | Respuesta |

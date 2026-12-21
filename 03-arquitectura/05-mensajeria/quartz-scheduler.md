@@ -197,7 +197,7 @@ sequenceDiagram
 
 > Lo que conviene que contrastes con tu recuerdo del proyecto: si el job publicaba directo a Kafka o a una cola (por ejemplo IBM MQ), si había tabla de configuración por tópico, y cómo evitaban duplicados. Si no lo recuerdas con certeza, cuenta lo que sí recuerdas y no inventes el resto.
 
-> **System design completo de este caso** (arquitectura, modelo de datos, estados del pago, flujos, fallas y escala): [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/caso-pasarela-pagos.md).
+> **System design completo de este caso** (arquitectura, modelo de datos, estados del pago, flujos, fallas y escala): [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/02-casos/caso-pasarela-pagos.md).
 
 ## 7. Problemas reales y cómo se manejan
 
@@ -274,7 +274,7 @@ class QuartzConfig {
 | **Motores de workflow** (Temporal, Camunda, Durable Functions) | Procesos de larga duración con timers, reintentos y estado | Más infraestructura |
 | **Kafka** | Kafka **no tiene entrega retrasada nativa**: se simula con topics de reintento escalonados o un scheduler externo | |
 
-> Qué reemplaza a Quartz en AWS, Azure y GCP, y cómo se rediseña la pasarela con servicios gestionados: [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/caso-pasarela-pagos-cloud.md).
+> Qué reemplaza a Quartz en AWS, Azure y GCP, y cómo se rediseña la pasarela con servicios gestionados: [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/02-casos/caso-pasarela-pagos-cloud.md).
 
 **Regla:** si es "ejecutar este proceso cada cierto tiempo" → un scheduler (Quartz, CronJob, Timer trigger). Si es "entregar este mensaje más tarde" → mensajes programados del broker. Si es "un flujo largo con esperas y reintentos" → motor de workflow.
 

@@ -2,7 +2,7 @@
 
 Un reclutador de rol arquitecto pregunta: *¿qué sistema diseñaste, cuál fue tu aporte, a qué escala, cómo lo mediste, cómo lo observabas?* La mejor preparación es **tener hecho el ejercicio**: construir sistemas pequeños con **demanda simulada**, medirlos y mejorarlos. Así la respuesta sale de la experiencia, no de un guion.
 
-> Diseño ya hecho para el primer laboratorio: [`caso-cambio-de-numero-por-pasos.md`](caso-cambio-de-numero-por-pasos.md). Pendientes del temario (#4 estimación, #5 rate limiter, #6 notificaciones, #8 acortador): [`README.md`](README.md).
+> Diseño ya hecho para el primer laboratorio: [`caso-cambio-de-numero-por-pasos.md`](../02-casos/caso-cambio-de-numero-por-pasos.md). Pendientes del temario (#4 estimación, #5 rate limiter, #6 notificaciones, #8 acortador): [`README.md`](../README.md).
 
 ## 🍎 Con manzanas
 
@@ -18,7 +18,7 @@ Demanda → Estimación → Diseño → Construir → Carga → Observar → Med
 |---|---|---|
 | **Demanda** | Escribes el escenario creativo y los números: usuarios, picos | Texto |
 | **Estimación** | Usuarios → req/s → datos | Papel (tema #4 del temario) |
-| **Diseño** | Diagrama, trade-offs, qué NO construyes | Mermaid, [`arch-validator-agent`](../06-ia/ia-agentes) |
+| **Diseño** | Diagrama, trade-offs, qué NO construyes | Mermaid, [`arch-validator-agent`](../../06-ia/ia-agentes) |
 | **Construir** | Implementas con agentes (Claude Code), con TDD | Docker Compose |
 | **Carga** | Simulas la demanda y subes hasta que algo se rompe | k6 |
 | **Observar** | Métricas, logs y trazas | OpenTelemetry + Prometheus + Grafana |

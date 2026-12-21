@@ -148,7 +148,7 @@ flowchart LR
     EH --> PROY["Proyector CQRS"]
 ```
 
-**Regla:** **comandos** → Service Bus; **hechos** → Event Hubs. Más en [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/caso-transferencias-asincronas.md) (sección 10) y [`../../microservices-patterns/cqrs.md`](../../../03-arquitectura/03-patrones-distribuidos/cqrs.md).
+**Regla:** **comandos** → Service Bus; **hechos** → Event Hubs. Más en [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/02-casos/caso-transferencias-asincronas.md) (sección 10) y [`../../microservices-patterns/cqrs.md`](../../../03-arquitectura/03-patrones-distribuidos/cqrs.md).
 
 ## 5. Escalar a los consumidores: KEDA
 

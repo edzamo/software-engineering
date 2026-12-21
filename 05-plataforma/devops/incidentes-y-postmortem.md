@@ -2,7 +2,7 @@
 
 Qué hacer cuando algo se cae en producción, y cómo aprender sin buscar culpables.
 
-> Relacionado: [`README.md`](README.md), [`../system-design/caso-buscador-subastas.md`](../../04-system-design/caso-buscador-subastas.md) (métricas), [`../ai-engineering/conceptos/10-observabilidad-evaluacion-y-costos.md`](../../06-ia/ai-engineering/conceptos/10-observabilidad-evaluacion-y-costos.md).
+> Relacionado: [`README.md`](README.md), [`../system-design/caso-buscador-subastas.md`](../../04-system-design/02-casos/caso-buscador-subastas.md) (métricas), [`../ai-engineering/conceptos/10-observabilidad-evaluacion-y-costos.md`](../../06-ia/ai-engineering/conceptos/10-observabilidad-evaluacion-y-costos.md).
 
 ## 🍎 Con la frutería
 Se **inunda la tienda**. Primero se **para el agua y se saca a la gente** (mitigar); después se averigua qué tubo reventó (causa raíz). Hay **un jefe de emergencia** que da órdenes, y alguien que **anota** todo. Al día siguiente se revisa **qué falló en el sistema**, no "quién dejó la llave abierta".

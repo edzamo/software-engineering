@@ -20,7 +20,7 @@ Una entrevista es como atender a un cliente exigente en la frutería: no gana qu
 
 ## Practicar sistemas medibles
 
-[`laboratorio-sistemas-medibles.md`](../../04-system-design/laboratorio-sistemas-medibles.md): construir sistemas con demanda simulada (carga, observabilidad, SLOs) para responder con experiencia real a "qué diseñaste, a qué escala y cómo lo mediste".
+[`laboratorio-sistemas-medibles.md`](../../04-system-design/03-practica/laboratorio-sistemas-medibles.md): construir sistemas con demanda simulada (carga, observabilidad, SLOs) para responder con experiencia real a "qué diseñaste, a qué escala y cómo lo mediste".
 
 ## Dónde repasar cada tema
 

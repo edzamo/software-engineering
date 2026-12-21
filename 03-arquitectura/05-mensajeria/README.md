@@ -198,7 +198,7 @@ Ver [`microservices-patterns/`](../03-patrones-distribuidos) para Saga y Outbox 
 
 ## 8. Dónde se ve todo junto
 
-[`../system-design/caso-pasarela-pagos.md`](../../04-system-design/caso-pasarela-pagos.md): una pasarela de pagos que combina API síncrona en el borde, Outbox, Kafka como log de eventos, Quartz como disparador temporal, CQRS para consultas y resiliencia hacia el banco. Es el ejemplo para practicar "cuándo elegir cada cosa". La versión con servicios gestionados de AWS, Azure y GCP (Kafka con otros nombres, schedulers y workflows) está en [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/caso-pasarela-pagos-cloud.md).
+[`../system-design/caso-pasarela-pagos.md`](../../04-system-design/02-casos/caso-pasarela-pagos.md): una pasarela de pagos que combina API síncrona en el borde, Outbox, Kafka como log de eventos, Quartz como disparador temporal, CQRS para consultas y resiliencia hacia el banco. Es el ejemplo para practicar "cuándo elegir cada cosa". La versión con servicios gestionados de AWS, Azure y GCP (Kafka con otros nombres, schedulers y workflows) está en [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/02-casos/caso-pasarela-pagos-cloud.md).
 
 ## 9. Preguntas de entrevista
 

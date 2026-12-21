@@ -2,7 +2,7 @@
 
 > **Estado:** ⏳ por desarrollar. Por ahora solo están las **equivalencias** para no quedarse en blanco; el desarrollo completo (con manzanas y peras) vendrá cuando toque.
 >
-> Mientras tanto: [`../README.md`](../README.md) (tabla de las tres nubes) · [`../azure/`](../azure) · [`../aws/`](../aws) · el diseño de transferencias en GCP: [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/caso-transferencias-asincronas.md) (sección 10.4).
+> Mientras tanto: [`../README.md`](../README.md) (tabla de las tres nubes) · [`../azure/`](../azure) · [`../aws/`](../aws) · el diseño de transferencias en GCP: [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/02-casos/caso-transferencias-asincronas.md) (sección 10.4).
 
 ## Las equivalencias esenciales
 

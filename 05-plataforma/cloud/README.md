@@ -22,7 +22,7 @@ Las tres nubes son **tres centros comerciales** con los mismos tipos de locales:
 | **Cosmos DB, Key Vault, Managed Identity, Application Insights, Azure DevOps** | [`azure/datos-seguridad-y-devops.md`](azure/datos-seguridad-y-devops.md) |
 | **Un system design en Azure** | [`azure/README.md`](azure/README.md) (sección 3) |
 | **Servicios de AWS (S3, RDS, DynamoDB, EC2)** | [`aws/README.md`](aws/README.md) |
-| **Mi pasarela / mis transferencias, rediseñadas en la nube** | [`../system-design/caso-transferencias-asincronas.md`](../../04-system-design/caso-transferencias-asincronas.md) y [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/caso-pasarela-pagos-cloud.md) |
+| **Mi pasarela / mis transferencias, rediseñadas en la nube** | [`../system-design/caso-transferencias-asincronas.md`](../../04-system-design/02-casos/caso-transferencias-asincronas.md) y [`../system-design/caso-pasarela-pagos-cloud.md`](../../04-system-design/02-casos/caso-pasarela-pagos-cloud.md) |
 
 ## La tabla de equivalencias (la que más sirve)
 

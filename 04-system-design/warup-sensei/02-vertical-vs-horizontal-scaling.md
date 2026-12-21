@@ -34,7 +34,7 @@ sequenceDiagram
 
 - **Request:** lo que te envía el cliente. **Response:** lo que devuelves, en lugar de guardarlo en un archivo o una base de datos local.
 - **Regla:** a cada request le corresponde una response.
-- **API (Application Programming Interface):** el contrato de cómo se pide y qué se devuelve. Detalle de estilos en [`../03-api-styles.md`](../03-api-styles.md).
+- **API (Application Programming Interface):** el contrato de cómo se pide y qué se devuelve. Detalle de estilos en [`../03-api-styles.md`](../01-escala-y-datos/03-api-styles.md).
 
 ---
 
@@ -131,7 +131,7 @@ flowchart LR
 | **Saga** | Una transacción larga se divide en pasos locales, cada uno con su acción de compensación si algo falla. |
 | **Two-phase commit (2PC)** | Consistencia fuerte entre nodos, pero bloqueante y frágil; se evita cuando se puede. |
 
-Esto conecta directamente con **CAP** en [`../02-databases-sql-vs-nosql.md`](../02-databases-sql-vs-nosql.md) y con Saga en [`../../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos).
+Esto conecta directamente con **CAP** en [`../02-databases-sql-vs-nosql.md`](../01-escala-y-datos/02-databases-sql-vs-nosql.md) y con Saga en [`../../microservices-patterns/`](../../03-arquitectura/03-patrones-distribuidos).
 
 **Nota sobre el punto 5:** que el techo horizontal sea "casi lineal" es una simplificación. En la práctica hay cuellos de botella compartidos (la base de datos, el balanceador, la coordinación entre nodos) que hacen que duplicar servidores no siempre duplique la capacidad.
 

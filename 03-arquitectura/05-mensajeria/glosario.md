@@ -88,4 +88,4 @@ Tienes una frutería que vende manzanas. Hay **clientes** que piden, una **caja*
 | 🔴 | **Tokenización** | Reemplazar el dato sensible por un código sin valor | En vez de guardar la tarjeta, guardas un número de casillero |
 | 🔴 | **Lock-in** | Quedar atado a un proveedor | Construir la tienda sobre un local que solo ese dueño puede alquilar |
 
-Documentos relacionados: [`README.md`](README.md) · [`kafka.md`](kafka.md) · [`quartz-scheduler.md`](quartz-scheduler.md) · [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/caso-pasarela-pagos.md)
+Documentos relacionados: [`README.md`](README.md) · [`kafka.md`](kafka.md) · [`quartz-scheduler.md`](quartz-scheduler.md) · [`../system-design/caso-pasarela-pagos.md`](../../04-system-design/02-casos/caso-pasarela-pagos.md)

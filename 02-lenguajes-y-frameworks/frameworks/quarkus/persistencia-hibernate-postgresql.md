@@ -2,7 +2,7 @@
 
 Lo que se pregunta cuando dicen "PostgreSQL con JPA/Hibernate": cómo se mapean las entidades, qué hace Hibernate por debajo, los problemas típicos (N+1, lazy loading, transacciones) y qué aporta PostgreSQL. Aplica igual en Spring Data JPA y en Quarkus.
 
-> Más sobre bases de datos: [`../../system-design/02-databases-sql-vs-nosql.md`](../../../04-system-design/02-databases-sql-vs-nosql.md) · Spring Data: [`../spring-boot/spring-data.md`](../spring-boot/spring-data.md) · Quarkus: [`README.md`](README.md)
+> Más sobre bases de datos: [`../../system-design/02-databases-sql-vs-nosql.md`](../../../04-system-design/01-escala-y-datos/02-databases-sql-vs-nosql.md) · Spring Data: [`../spring-boot/spring-data.md`](../spring-boot/spring-data.md) · Quarkus: [`README.md`](README.md)
 
 ## 🍎 Con manzanas (empieza aquí)
 

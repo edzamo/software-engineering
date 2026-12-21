@@ -120,8 +120,8 @@ flowchart TB
 
 ## Casos relacionados en este repo
 
-- Tus servicios de transferencias, y su versión en Azure, AWS y GCP: [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/caso-transferencias-asincronas.md) (sección 10).
-- La pasarela de pagos en la nube: [`../../system-design/caso-pasarela-pagos-cloud.md`](../../../04-system-design/caso-pasarela-pagos-cloud.md).
+- Tus servicios de transferencias, y su versión en Azure, AWS y GCP: [`../../system-design/caso-transferencias-asincronas.md`](../../../04-system-design/02-casos/caso-transferencias-asincronas.md) (sección 10).
+- La pasarela de pagos en la nube: [`../../system-design/caso-pasarela-pagos-cloud.md`](../../../04-system-design/02-casos/caso-pasarela-pagos-cloud.md).
 - Kafka y comparación de brokers: [`../../messaging-streaming/`](../../../03-arquitectura/05-mensajeria).
 
 > **Aviso:** los nombres, niveles y límites de los servicios de Azure cambian con frecuencia. Lo marcado con 🔎 en los documentos de esta carpeta conviene confirmarlo en la documentación oficial de Microsoft antes de citarlo como exacto.

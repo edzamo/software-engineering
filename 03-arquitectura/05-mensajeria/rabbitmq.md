@@ -2,7 +2,7 @@
 
 El broker de colas más usado para **trabajo por mensaje**: lo que se ejecuta una vez, con confirmación, reintentos y cola de errores.
 
-> Relacionado: [`README.md`](README.md) (cuándo elegir cada tecnología), [`kafka.md`](kafka.md) (el log de eventos), [`glosario.md`](glosario.md), [`../system-design/caso-buscador-subastas.md`](../../04-system-design/caso-buscador-subastas.md) (lo usa para indexar).
+> Relacionado: [`README.md`](README.md) (cuándo elegir cada tecnología), [`kafka.md`](kafka.md) (el log de eventos), [`glosario.md`](glosario.md), [`../system-design/caso-buscador-subastas.md`](../../04-system-design/02-casos/caso-buscador-subastas.md) (lo usa para indexar).
 
 ## 🍎 Con la frutería
 RabbitMQ es el **mostrador de pedidos** con un **clasificador**: el pedido entra por la ventanilla (*exchange*), el clasificador lo manda a la fila correcta (*queue*) según su etiqueta (*routing key*), y un cajero lo atiende y **sella "hecho"** (*ack*). Si el cajero se desmaya sin sellar, el pedido **vuelve a la fila**. Si falla 3 veces, va al **cajón de problemas** (*DLQ*) para que alguien lo revise.

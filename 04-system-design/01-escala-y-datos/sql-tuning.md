@@ -2,7 +2,7 @@
 
 Cómo saber **por qué** una consulta es lenta y qué cambiar. Los ejemplos son de PostgreSQL; MySQL 8 tiene `EXPLAIN ANALYZE` con ideas equivalentes.
 
-> Relacionado: [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md), [`caso-buscador-subastas.md`](caso-buscador-subastas.md), [`../java-core/data-structures-decision-guide.md`](../02-lenguajes-y-frameworks/java-core/data-structures-decision-guide.md) (Big-O).
+> Relacionado: [`02-databases-sql-vs-nosql.md`](02-databases-sql-vs-nosql.md), [`caso-buscador-subastas.md`](../02-casos/caso-buscador-subastas.md), [`../java-core/data-structures-decision-guide.md`](../../02-lenguajes-y-frameworks/java-core/data-structures-decision-guide.md) (Big-O).
 
 ## 🍎 Con la frutería
 Sin índice, para hallar "las manzanas rojas" el empleado **abre todas las cajas** (*seq scan*). Con índice, mira la **etiqueta del estante** y va directo (*index scan*). `EXPLAIN ANALYZE` es **grabar al empleado** mientras busca para ver dónde pierde tiempo. Y ojo: cada índice es una etiqueta más que **actualizar en cada entrega**.

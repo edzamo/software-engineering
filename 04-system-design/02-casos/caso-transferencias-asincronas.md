@@ -6,7 +6,7 @@ Dos servicios de ejemplo, inspirados en banca: **transferencias interbancarias**
 >
 > **Nuevo:** la [sección 10](#10--cómo-lo-diseñarías-hoy-en-la-nube-azure-primero-luego-aws-y-gcp) muestra este diseño en **Azure, AWS y GCP** con nombres de servicios.
 >
-> Relacionado: [`caso-pasarela-pagos.md`](caso-pasarela-pagos.md) (misma familia de problemas) · [`../messaging-streaming/kafka.md`](../03-arquitectura/05-mensajeria/kafka.md) · [`../messaging-streaming/practica-kafka-ejercicios.md`](../03-arquitectura/05-mensajeria/practica-kafka-ejercicios.md)
+> Relacionado: [`caso-pasarela-pagos.md`](caso-pasarela-pagos.md) (misma familia de problemas) · [`../messaging-streaming/kafka.md`](../../03-arquitectura/05-mensajeria/kafka.md) · [`../messaging-streaming/practica-kafka-ejercicios.md`](../../03-arquitectura/05-mensajeria/practica-kafka-ejercicios.md)
 
 ## 🍎 Con manzanas (empieza aquí)
 
@@ -64,7 +64,7 @@ flowchart LR
 3. **Salida:** clientes HTTP **generados desde OpenAPI** (sin DTO a mano).
 4. **Mapeo:** MapStruct, del evento a la petición de cada API.
 
-Esto **es una arquitectura hexagonal en la práctica**: el consumidor es un **adaptador de entrada**, las APIs son **adaptadores de salida**, y la orquestación es el caso de uso ([`../software-architectures/hexagonal-architecture.md`](../03-arquitectura/01-estilos-de-aplicacion/hexagonal-architecture.md)).
+Esto **es una arquitectura hexagonal en la práctica**: el consumidor es un **adaptador de entrada**, las APIs son **adaptadores de salida**, y la orquestación es el caso de uso ([`../software-architectures/hexagonal-architecture.md`](../../03-arquitectura/01-estilos-de-aplicacion/hexagonal-architecture.md)).
 
 ## 3. Flujos
 
@@ -109,7 +109,7 @@ flowchart TD
     X -->|"no"| FIN["Fin"]
 ```
 
-**La idea clave:** el **tiempo** lo maneja un componente especializado (tareas programadas) y **Kafka solo transporta el aviso**. Es el mismo patrón que Quartz en la pasarela de pagos ([`../messaging-streaming/quartz-scheduler.md`](../03-arquitectura/05-mensajeria/quartz-scheduler.md)): el reloj vive en un sitio y publica un evento cuando toca.
+**La idea clave:** el **tiempo** lo maneja un componente especializado (tareas programadas) y **Kafka solo transporta el aviso**. Es el mismo patrón que Quartz en la pasarela de pagos ([`../messaging-streaming/quartz-scheduler.md`](../../03-arquitectura/05-mensajeria/quartz-scheduler.md)): el reloj vive en un sitio y publica un evento cuando toca.
 
 ## 4. Decisiones de diseño y su porqué
 
@@ -190,7 +190,7 @@ public Uni<Void> procesar(OrderApproved e) {
 mp.messaging.incoming.orders.failure-strategy=dead-letter-queue
 mp.messaging.incoming.orders.dead-letter-queue.topic=orders.approved.v1.dlt
 ```
-Detalle: [`../frameworks/quarkus/smallrye-reactive-messaging.md`](../02-lenguajes-y-frameworks/frameworks/quarkus/smallrye-reactive-messaging.md).
+Detalle: [`../frameworks/quarkus/smallrye-reactive-messaging.md`](../../02-lenguajes-y-frameworks/frameworks/quarkus/smallrye-reactive-messaging.md).
 
 ## 7. Cómo contarlo en la entrevista (3 minutos, formato STAR)
 
